@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --red:#f2a1a1;
+  --bg:#faf8f6;
+  --text:#2f2f2f;
+}
+body{
+  margin:0;
+  font-family:Montserrat,sans-serif;
+  background:linear-gradient(120deg,#faf8f6,#fff1f1,#f7f4ef);
+  color:var(--text);
+}
+section{padding:80px 10%;}
+h1,h2{font-family:Cinzel,serif;font-weight:500;}
+h1{font-size:3rem;}
+h2{font-size:2rem;margin-bottom:30px;}
+.center{text-align:center;}
+button{
+  padding:12px 28px;
+  border:none;
+  background:var(--red);
+  color:#fff;
+  border-radius:30px;
+  cursor:pointer;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+.grid img{
+  width:100%;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.3s;
+}
+.grid img:hover{transform:scale(1.04);}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(10px);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+.modal img{
+  max-width:90%;
+  max-height:90%;
+  border-radius:12px;
+}
+.locked{
+  filter:blur(6px);
+  pointer-events:none;
+  opacity:.6;
+}
+.bell{
+  font-size:1.6rem;
+  margin-left:10px;
+  animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+  from{text-shadow:none}
+  to{text-shadow:0 0 10px var(--red)}
+}
+footer{text-align:center;padding:40px;opacity:.6;}
+</style>
+</head>
+
+<body>
+
+<!-- LANDING -->
+<section class="center">
+  <h1>For You</h1>
+  <p style="font-family:'Cormorant Garamond';font-style:italic">
+    This is personal. Take your time.
+  </p>
+</section>
+
+<!-- COUNT UP TIMER -->
+<section class="center">
+  <h2>Time Apart</h2>
+  <p id="timer"></p>
+  <button onclick="pauseTimer()">Pause</button>
+  <button onclick="resetTimer()">Reset</button>
+</section>
+
+<!-- OUR JOURNEY -->
+<section>
+  <h2 class="center">Our Journey</h2>
+
+  <h3>2019–2020 · Where it all started</h3>
+  <p style="opacity:.7">Some connections begin before they can be documented.</p>
+
+  <h3>2021 · THE FRIENDSHIP</h3>
+  <div class="grid">
+    <img src="photos/2021/01.jpg">
+    <img src="photos/2021/02.jpg">
+  </div>
+
+  <h3>2022 · Falling without saying it</h3>
+  <div class="grid">
+    <script>
+      for(let i=1;i<=9;i++){
+        const n=String(i).padStart(2,'0');
+        document.write(`<img src="photos/2022/${n}.jpg">`);
+      }
+    </script>
+  </div>
+
+  <h3>2022–2024 · Through the storms together</h3>
+  <div class="grid">
+    <script>
+      for(let i=1;i<=21;i++){
+        const n=String(i).padStart(2,'0');
+        document.write(`<img src="photos/2022-2024/${n}.jpg">`);
+      }
+    </script>
+  </div>
+
+  <h3>2025 · Finally, completely ours</h3>
+  <div class="grid">
+    <script>
+      for(let i=1;i<=15;i++){
+        const n=String(i).padStart(2,'0');
+        document.write(`<img src="photos/2025/${n}.jpg">`);
+      }
+    </script>
+  </div>
+</section>
+
+<!-- MESSAGE IN A BOTTLE -->
+<section class="center">
+  <h2>Messages for You <span id="bell">🔔</span></h2>
+  <div id="messages"></div>
+</section>
+
+<!-- HUG -->
+<section class="center">
+  <h2>Need a Hug</h2>
+  <button onclick="hug()">Need a hug</button>
+  <p id="hugCount"></p>
+</section>
+
+<!-- DISTANCE -->
+<section class="center">
+  <h2>Distance</h2>
+  <p>Bangalore ↔ Glasgow · ~7,155 km · 5.5h difference</p>
+</section>
+
+<footer>Made with care</footer>
+
+<div class="modal" onclick="this.style.display='none'">
+  <img id="modalImg">
+</div>
+
+<script>
+// FULLSCREEN MODAL
+document.querySelectorAll('.grid img').forEach(img=>{
+  img.onclick=()=>{
+    modalImg.src=img.src;
+    document.querySelector('.modal').style.display='flex';
+  }
+});
+
+// COUNT-UP TIMER
+const START=new Date("2026-02-05T16:00:00+05:30").getTime();
+let paused=localStorage.paused==="true";
+function updateTimer(){
+  if(paused)return;
+  const diff=Date.now()-START;
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor(diff/3600000)%24;
+  const m=Math.floor(diff/60000)%60;
+  timer.innerText=`It's been ${d} days, ${h} hours, ${m} minutes since we said goodbye at the airport…`;
+}
+setInterval(updateTimer,1000);updateTimer();
+function pauseTimer(){paused=!paused;localStorage.paused=paused;}
+function resetTimer(){localStorage.clear();location.reload();}
+
+// HUG COUNTER
+let hugs=Number(localStorage.hugs||0);
+hugCount.innerText=`You've been hugged ${hugs} times`;
+function hug(){hugs++;localStorage.hugs=hugs;hugCount.innerText=`You've been hugged ${hugs} times`;}
+
+// MESSAGES (26)
+const messagesData=[
+"Hi. I miss you. Maybe it’s too soon to say this, but I already feel the absence of having you around. This journey matters to you, and I truly hope it brings you happiness. I love you.",
+"I really want to know how life has been for you there. If you feel like it, write something here — I’d love to read it.",
+"Gunda, I am so proud of you for stepping beyond your comfort zone. Remember — it’s all worth it.",
+"You can do this. I believe in you.",
+"I missed you at Karan Aujla’s show — even if I didn’t say it out loud then.",
+"I miss you. Some days, not being around you feels harder than I expected.",
+"So… have you started cooking yet?",
+"A quiet drink at the end of the day? I can picture it.",
+"So proud of you. Always.",
+"Sometimes I wonder — would you still love me if I were a dinosaur?",
+"We might disagree sometimes, but never forget this: I love you. If I seem difficult, it’s probably because I miss you.",
+"So… is a UK visit happening soon?",
+"I’m choosing to believe the gym is paying off.",
+"We should plan a virtual date — if we haven’t already.",
+"You might say I don’t know much, but I think this feeling is what they call love.",
+"Call me randomly sometime — just to say you love me.",
+"Being apart isn’t easy, but look at us — we’re handling it better than we thought.",
+"Only a few more months now.",
+"Life surprises you sometimes. I never expected to fall this deeply — especially for my best friend.",
+"Did you miss my birthday… or is it yet to come?",
+"Look at you — living a whole London chapter.",
+"Feels like someone might be coming home soon.",
+"I think it’s time you became a little more emotionally expressive with me.",
+"Are you here yet?",
+"Not yet? I’m waiting.",
+"You’re here. And somehow, everything feels right again."
+];
+
+const unlocks=Math.floor((Date.now()-START)/(15*86400000))+1;
+messagesData.forEach((t,i)=>{
+  const d=document.createElement("div");
+  d.style.margin="20px";
+  d.innerText=t;
+  if(i+1>unlocks)d.className="locked";
+  messages.appendChild(d);
+});
+if(unlocks>=messagesData.length)bell.style.display="none";
+</script>
+
+</body>
+</html>
